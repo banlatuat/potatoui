@@ -369,7 +369,7 @@ local Templates = {
 
         Position = UDim2.fromOffset(6, 6),
         Size = UDim2.fromOffset(720, 600),
-        IconSize = UDim2.fromOffset(20, 20),
+        IconSize = UDim2.fromOffset(15, 15),
         SidebarWidth = 140,
 
         AutoShow = true,
