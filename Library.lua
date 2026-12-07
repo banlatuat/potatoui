@@ -318,6 +318,9 @@ end
 
 local Templates = {
     --// UI \\--
+    ScreenGui = {
+        AutoLocalize = false,
+    },
     Frame = {
         BorderSizePixel = 0,
     },
@@ -1922,6 +1925,7 @@ end
 
 local ScreenGui = New("ScreenGui", {
     Name = "Potato",
+    AutoLocalize = false,
     DisplayOrder = 998,
     ResetOnSpawn = false,
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
