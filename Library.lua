@@ -2083,28 +2083,12 @@ function Library:SetIconModule(module: IconModule)
 end
 
 local OnlineFetchIcons, OnlineIcons = pcall(function()
-    if isfolder and makefolder and not isfolder("aotrpotato") then
-        makefolder("aotrpotato")
-    end
-    local MoltoSource = game:HttpGet("https://raw.githubusercontent.com/notpoiu/Molto/refs/heads/main/source.lua")
-    MoltoSource = string.gsub(MoltoSource, "molto%-icons", "aotrpotato/potato-icons")
-    return (loadstring(MoltoSource) :: () -> IconModule)()
+    return (loadstring(
+        game:HttpGet("https://raw.githubusercontent.com/notpoiu/lucide-roblox-direct/refs/heads/main/source.lua")
+    ) :: () -> IconModule)()
 end)
-do
-    if OnlineFetchIcons and OnlineIcons then
-        OnlineIcons.SetProvider("lucide")
-        Library:SetIconModule(OnlineIcons)
-    else
-        OnlineFetchIcons, OnlineIcons = pcall(function()
-            return (loadstring(
-                game:HttpGet("https://raw.githubusercontent.com/notpoiu/lucide-roblox-direct/refs/heads/main/source.lua")
-            ) :: () -> IconModule)()
-        end)
-        
-        if OnlineFetchIcons and OnlineIcons then
-            Library:SetIconModule(OnlineIcons)
-        end
-    end
+if OnlineFetchIcons and OnlineIcons then
+    Library:SetIconModule(OnlineIcons)
 end
 
 --// Lib Functions \\--
